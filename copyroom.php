@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Copyroom
+ * Plugin Name:       Copyroom – Distraction-Free Blog Writing Editor
  * Plugin URI:        https://copyroom.ink/
  * Description:       A quiet, document-style editor for posts, pages and custom post types. Writers write and publish without the WordPress admin screens.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            WP Warden
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'COPYROOM_VERSION', '0.1.0' );
+define( 'COPYROOM_VERSION', '0.1.1' );
 define( 'COPYROOM_FILE', __FILE__ );
 define( 'COPYROOM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'COPYROOM_URL', plugin_dir_url( __FILE__ ) );

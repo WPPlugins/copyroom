@@ -1,24 +1,25 @@
-=== Copyroom ===
+=== Copyroom – Distraction-Free Blog Writing Editor ===
 Contributors: contactwpwarden
-Tags: editor, writing, authors, content, distraction-free
+Tags: blog, writing, editor, distraction-free, publishing
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A quiet, document-style editor for the people who write on your site, so they never have to learn wp-admin.
+Distraction-free writing for your blog. Compose posts and pages full screen, paste from Word or Google Docs, and publish clean blocks.
 
 == Description ==
 
-Copyroom gives writers a calm, full-screen editor that works like a word processor. Choose who writes in it, and when they add or edit a post or page WordPress sends them there instead of the standard editor.
+Copyroom gives bloggers, authors and content teams a calm place to write in WordPress, so they never have to learn wp-admin. Choose who writes in it, and when they add or edit a post or page WordPress sends them there instead of the standard editor.
 
-* Full-screen editor with a menu bar, outline, word count and a ruler
+* A full screen that feels like a word processor, with a menu bar, outline, word count and a ruler
+* Paste from Microsoft Word, Google Docs and other editors, and keep your headings, lists, links, bold and italic. Pictures embedded in the pasted text or stored by Google are copied into your Media Library (other pictures are not)
 * A content table with search, sort, filters by status and category, and one-click status changes and category moves for one post or many (dark and light themes)
 * Preview your draft on your own site at desktop, tablet and phone widths, without publishing
-* Posts, pages and custom post types
-* Saves exact WordPress block markup, so nothing is lost when you open the post in the standard editor
+* Works with blog posts, pages and custom post types
+* Saves your writing as standard Gutenberg blocks, so nothing is lost when you open the post in the standard editor
 * Elementor pages open as a list of text fields, so the layout cannot be broken (other page builders open read-only)
 * Assigned writer roles, and an idle time-out that signs a writer out after a quiet period
 * Uses WordPress's own permissions on every request: a writer who cannot publish cannot publish here
@@ -53,6 +54,9 @@ No. Your writing stays on your site. The plugin only makes two kinds of outside 
 = Is there a paid version? =
 Yes. Copyroom Pro is a separate plugin, sold on our website (https://copyroom.ink/), for teams and agencies. Nothing in this free plugin is locked or switched off to push an upgrade. The free plugin shows a plain description page under Copyroom > Copyroom Pro, a link in its row on the Plugins screen, and one notice on the Copyroom settings page that you can dismiss. All of it disappears while Copyroom Pro is active.
 
+= Why do other plugins' banners not show on Copyroom's screens? =
+On Copyroom's own screens it hides the tips and promotions that other plugins add, so writers can focus. It keeps WordPress's own notices, notices marked as errors or warnings, and ones that mention security. All of them still show on your other admin screens.
+
 = Can I use it with my page builder? =
 Elementor pages open in text mode. Divi and other builders open read-only.
 
@@ -80,5 +84,13 @@ When a writer adds or opens a video embed, the editor shows a live preview in a 
 
 == Changelog ==
 
+= 0.1.1 =
+* More messages now show on Copyroom's own screens: WordPress's own notices, and other plugins' notices that are marked as errors or warnings or that mention security. Tips and promotions from other plugins are still hidden there.
+
 = 0.1.0 =
 * First release: editor, content table, preview, assigned writer roles, idle time-out and a notice that reminds writers to save. Table width option. French, German and Arabic text for what writers and visitors see.
+
+== Upgrade Notice ==
+
+= 0.1.1 =
+Copyroom's screens now show WordPress's own notices, and other notices marked as errors or warnings or that mention security.

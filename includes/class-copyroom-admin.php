@@ -42,13 +42,18 @@ class Copyroom_Admin {
 	}
 
 	/**
-	 * Keeps other plugins' banners (SEO, page builders, update offers) off Copyroom's own screens.
-	 * Copyroom's own notices stay. Runs after every plugin has added its notices and before WordPress prints them.
+	 * Keeps other plugins' informational banners (SEO tips, page builder promos, update offers) off Copyroom's own screens.
+	 * Never hidden: Copyroom's own notices, WordPress core's own notices (update and maintenance notices, post lock and the like) and any
+	 * notice of another plugin that is an error or a warning (or says it is critical or about security). Each other callback is wrapped:
+	 * its output is caught, and printed unchanged only when it is one of the kinds that must stay.
+	 * Runs after every plugin has added its notices and before WordPress prints them.
 	 */
 	public static function quiet_notices() {
-		if ( ! self::on_own_screen() ) {
+		static $done = false;
+		if ( $done || ! self::on_own_screen() ) {
 			return;
 		}
+		$done = true;
 		global $wp_filter;
 		foreach ( array( 'admin_notices', 'all_admin_notices', 'user_admin_notices', 'network_admin_notices' ) as $hook ) {
 			if ( empty( $wp_filter[ $hook ] ) || ! is_object( $wp_filter[ $hook ] ) ) {
@@ -56,12 +61,85 @@ class Copyroom_Admin {
 			}
 			foreach ( $wp_filter[ $hook ]->callbacks as $priority => $callbacks ) {
 				foreach ( $callbacks as $item ) {
-					if ( ! self::is_own_callback( $item['function'] ) ) {
-						remove_action( $hook, $item['function'], $priority );
+					if ( self::is_own_callback( $item['function'] ) || self::is_core_callback( $item['function'] ) ) {
+						continue;
+					}
+					remove_action( $hook, $item['function'], $priority );
+					add_action( $hook, self::important_only( $item['function'] ), $priority, isset( $item['accepted_args'] ) ? (int) $item['accepted_args'] : 1 );
+				}
+			}
+		}
+	}
+
+	/** A callback that runs $fn but prints its output only when it is an error, a warning or looks critical (see is_important_notice). */
+	private static function important_only( $fn ) {
+		return function () use ( $fn ) {
+			ob_start();
+			try {
+				call_user_func_array( $fn, func_get_args() );
+			} finally {
+				$html = (string) ob_get_clean();
+			}
+			if ( self::is_important_notice( $html ) ) {
+				echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- another plugin's own notice, printed exactly as it made it.
+			}
+		};
+	}
+
+	/**
+	 * True when notice HTML must stay visible: it carries an error or warning class (notice-error, notice-warning, error, settings-error,
+	 * update-nag) or its text speaks of something critical, a security problem or malware. Informational and success notices are not.
+	 * When unsure it keeps the notice.
+	 */
+	private static function is_important_notice( $html ) {
+		$html = (string) $html;
+		if ( '' === trim( $html ) ) {
+			return false;
+		}
+		if ( preg_match_all( '/\bclass\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $html, $m ) ) {
+			$keep = array( 'notice-error', 'notice-warning', 'error', 'settings-error', 'update-nag', 'notice-alt-error' );
+			foreach ( array_merge( $m[1], $m[2] ) as $classes ) {
+				foreach ( preg_split( '/\s+/', strtolower( trim( (string) $classes ) ) ) as $class ) {
+					if ( in_array( $class, $keep, true ) ) {
+						return true;
 					}
 				}
 			}
 		}
+		return 1 === preg_match( '/\b(critical|security|vulnerab\w*|malware|hacked|compromised)\b/i', wp_strip_all_tags( $html ) );
+	}
+
+	/** True when a hook callback is WordPress core's own: a function or method defined under wp-admin/ or wp-includes/. */
+	private static function is_core_callback( $fn ) {
+		try {
+			if ( $fn instanceof Closure ) {
+				$ref = new ReflectionFunction( $fn );
+			} elseif ( is_array( $fn ) && isset( $fn[0], $fn[1] ) ) {
+				$ref = new ReflectionMethod( $fn[0], (string) $fn[1] );
+			} elseif ( is_string( $fn ) && false !== strpos( $fn, '::' ) ) {
+				$parts = explode( '::', $fn, 2 );
+				$ref   = new ReflectionMethod( $parts[0], $parts[1] );
+			} elseif ( is_string( $fn ) && function_exists( $fn ) ) {
+				$ref = new ReflectionFunction( $fn );
+			} else {
+				return false;
+			}
+		} catch ( ReflectionException $e ) {
+			return false;
+		}
+		$file = (string) $ref->getFileName();
+		if ( '' === $file ) {
+			return false;
+		}
+		$file = wp_normalize_path( $file );
+		foreach ( array( 'wp-admin/', ( defined( 'WPINC' ) ? WPINC : 'wp-includes' ) . '/' ) as $dir ) {
+			$real = realpath( ABSPATH . $dir ); // Reflection reports real paths; the site may sit behind a symlink.
+			$base = wp_normalize_path( false !== $real ? $real : ABSPATH . $dir );
+			if ( 0 === strpos( $file, rtrim( $base, '/' ) . '/' ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** True when a hook callback belongs to Copyroom (a class or function whose name starts with Copyroom or copyroom). */
