@@ -1,0 +1,9 @@
+/* Copyroom task list: core/list with class wpwarden-tasklist, items wpwarden-task (+ is-checked). CSS only, no script, no <input>. */
+ul.wpwarden-tasklist{list-style:none;padding-inline-start:0;margin-inline-start:0}
+ul.wpwarden-tasklist ul.wpwarden-tasklist{padding-inline-start:1.6em}
+li.wpwarden-task{position:relative;list-style:none;padding-inline-start:1.8em;margin:.25em 0}
+li.wpwarden-task::before{content:"";position:absolute;inset-inline-start:0;top:.3em;box-sizing:border-box;width:1.1em;height:1.1em;border:2px solid currentColor;border-radius:.2em;opacity:.7}
+li.wpwarden-task.is-checked::before{background:#10b981;border-color:#10b981;opacity:1}
+li.wpwarden-task.is-checked::after{content:"";position:absolute;inset-inline-start:.38em;top:.42em;width:.28em;height:.55em;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+li.wpwarden-task.is-checked{text-decoration:line-through;opacity:.65}
+li.wpwarden-task.is-checked li.wpwarden-task:not(.is-checked){text-decoration:none}

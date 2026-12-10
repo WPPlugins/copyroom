@@ -1,0 +1,182 @@
+/* Copyroom dashboard shell (sidebar and settings). The table, buttons, inputs and colours are in ContentEditor/contentTable.css, shared with the editor. */
+
+.crd-code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--bg3); padding: 2px 6px; border-radius: 6px; }
+ 
+
+  
+
+ 
+
+ 
+
+  
+   
+ .crd-req { color: var(--bad); }
+
+ 
+   
+  
+  
+
+.crd-textarea, .crd .crd-input[rows] { inline-size: 100%; }
+
+/* sidebar collapse */
+.crd.is-min .crd-side { inline-size: 64px; padding-inline: 8px; align-items: center; }
+.crd.is-min .crd-brand span, .crd.is-min .crd-nav-t, .crd.is-min .crd-who { display: none; }
+.crd.is-min .crd-nav { justify-content: center; padding-inline: 0; } .crd.is-min .crd-brand { padding-inline: 0; }
+.crd-collapse { margin-block-start: 6px; } .crd-collapse svg { transition: transform .15s; } .crd.is-min .crd-collapse svg { transform: scaleX(-1); } [dir="rtl"] .crd.is-min .crd-collapse svg { transform: none; } [dir="rtl"] .crd-collapse svg { transform: scaleX(-1); }
+@media (max-width: 860px) { .crd-collapse { display: none; } .crd.is-min .crd-side { inline-size: auto; } .crd.is-min .crd-nav-t { display: inline; } }
+
+/* field help ("i") */
+ 
+
+ 
+ 
+
+/* animated demos */
+
+  
+ 
+  
+
+   
+   
+ 
+  
+  
+ 
+
+ 
+
+  
+   
+
+/* preview */
+
+ 
+
+/* appearance */
+
+ 
+ 
+   
+   
+  
+ 
+  
+.crd-code { white-space: nowrap; align-self: center; } .crd-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.crd-check { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; } .crd-check .crd-help { flex-basis: 100%; padding-inline-start: 24px; }
+
+/* show/hide rules, step breaks, spam-check status */
+ 
+  
+   
+ 
+ 
+ 
+   
+
+ 
+
+/* entry history: private notes and replies */
+ 
+  
+ 
+
+/* counts per day (StatsChart.jsx): series colours = categorical slots 1-3, own steps per theme */
+
+  
+
+  
+  
+
+ 
+
+/* drop-downs: room for WordPress's arrow, on the correct side in right-to-left (the admin's own rtl sheet is missing when the site has no core language pack) */
+.crd select.crd-input { padding-inline-end: 28px; }
+.crd[dir="rtl"] select.crd-input { background-position: left 8px top 55%; }
+   /* the chart is drawn left to right in every language; text-anchor then means the same thing everywhere */
+
+/* Status pill: the content table uses it too; the Pro states (.is-active ...) are below */
+.crd-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.4; border: 1px solid currentColor; }
+/* Settings: tabs (base .crd-tabs/.crd-tab live in contentTable.css), AI status + Test connection, info card */
+.crd-settings .crd-tabs { margin-block-end: 6px; }
+.crd-settings .crd-tab { padding: 10px 18px; font-size: 14px; }
+.crd-tabpanel { min-width: 0; }
+.crd-tabintro { margin: 10px 0 14px; }
+.crd-testrow { flex-wrap: nowrap; align-items: stretch; }
+.crd-testrow .crd-input { flex: 1 1 auto; min-width: 0; }
+.crd-test { flex: 0 0 auto; }
+.crd-spinner { inline-size: 14px; block-size: 14px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: crd-spin .7s linear infinite; }
+@keyframes crd-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .crd-spinner { animation-duration: 2s; } }
+.crd-guide ol { margin: 0; padding-inline-start: 20px; }
+.crd-info { border-color: var(--accent); background: var(--bg3); }
+.crd-info ul { margin: 6px 0; padding-inline-start: 20px; }
+@media (max-width: 600px) { .crd-testrow { flex-wrap: wrap; } .crd-settings .crd-tab { padding: 9px 12px; } }
+/* The sticky save bar must not hide the field a keyboard or screen reader user moves to, also when it wraps to two lines on a phone. Logical properties, so RTL needs nothing more. */
+html:has(.crd-savebar) { scroll-padding-block-end: 120px; }
+.crd-settings .crd-tabpanel { padding-block-end: 16px; }
+.crd-settings .crd-card { scroll-margin-block-end: 120px; }
+@media (max-width: 600px) { .crd-savebar { flex-wrap: wrap; row-gap: 6px; padding-block: 8px; padding-inline: 12px; } .crd-savebar > span:first-child { flex: 1 0 100%; } .crd-savebar > .crd-spacer { display: none; } .crd-savebar > .crd-btn { flex: 1 1 0; } }
+.crd-seg { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.crd-seg-btn { all: unset; cursor: pointer; padding: 4px 10px; font-size: 12px; color: var(--text2); background: var(--bg3); }
+.crd-seg-btn + .crd-seg-btn { border-inline-start: 1px solid var(--line); }
+.crd-seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.crd-seg-btn.is-on { background: var(--accent); color: #fff; font-weight: 600; }
+
+/* Drop indicators: overlays only, so hovering never shifts the layout. */
+
+/* Quick add between rows, Move-to popover, step containers, outline drawer */
+
+  
+
+
+ 
+
+ 
+
+.cr-canvas { position: relative; width: 100%; box-sizing: border-box; }
+.cr-canvas .cr-form { width: 100%; max-width: var(--cr-max-w, 720px); margin: 0 auto; box-sizing: border-box; position: relative; }
+
+/* ---- Design Panel & Segmented Controls ---- */
+
+/* ---- Template Thumbnails & Live Preview Modal ---- */
+
+
+/* Two cards per row; a card that must span the whole row takes .crd-card-full. */
+.crd-grid-2, .crd-row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-block-end: 16px; align-items: start; }
+.crd-row-2 > .crd-card, .crd-grid-2 > .crd-card { margin-block-end: 0; }
+.crd-card-full { grid-column: 1 / -1; }
+.crd-row-stretch { align-items: stretch; }
+.crd-field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 16px; }
+.crd-media-btn { margin-block-start: 6px; }
+.crd-card .crd-mini-table { min-inline-size: 0; margin-block-start: 8px; }
+.crd-card .crd-mini-table th, .crd-card .crd-mini-table td { padding: 6px 10px; }
+
+.crd .crd-input:disabled, .crd .crd-swatch:disabled { opacity: .55; cursor: not-allowed; }
+.crd-subhead { margin: 18px 0 4px; font-size: 14px; font-weight: 600; }
+
+
+
+/* Profile: custom links and password */
+.crd-custom-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 16px; }
+.crd-pw-form { max-inline-size: 480px; }
+
+/* HelpTip: eye icon with a floating bubble on hover/focus */
+.crd-helptip-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.crd-helptip-wrap { position: relative; display: inline-flex; align-items: center; }
+.crd-helptip-icon { display: inline-flex; padding: 2px; border: 0; background: transparent; color: var(--muted, #64748b); cursor: help; border-radius: 6px; line-height: 0; }
+.crd-helptip-icon:hover, .crd-helptip-icon:focus-visible { color: var(--accent, #1d4ed8); outline: 2px solid var(--accent, #1d4ed8); outline-offset: 1px; }
+.crd-helptip-bubble { position: absolute; z-index: 100; inset-block-start: calc(100% + 8px); inset-inline-start: 50%; transform: translateX(-50%); inline-size: max-content; max-inline-size: min(320px, 80vw); padding: 10px 12px; border-radius: 10px; background: #111827; color: #f9fafb; font-size: 13px; line-height: 1.45; font-weight: 400; text-align: start; box-shadow: 0 8px 24px rgba(0, 0, 0, .28); border: 1px solid rgba(255, 255, 255, .12); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s ease; }
+[dir="rtl"] .crd-helptip-bubble { transform: translateX(50%); }
+.crd-helptip-wrap:hover .crd-helptip-bubble, .crd-helptip-icon:focus-visible + .crd-helptip-bubble, .crd-helptip-icon:focus + .crd-helptip-bubble { opacity: 1; visibility: visible; }
+.crd-helptip-rec { display: inline-block; margin-inline-end: 6px; padding: 1px 8px; border-radius: 999px; background: #16a34a; color: #fff; font-size: 12px; font-weight: 700; }
+[data-theme="light"] .crd-helptip-bubble, .crd-light .crd-helptip-bubble { background: #fff; color: #111827; border-color: #d1d5db; box-shadow: 0 8px 24px rgba(15, 23, 42, .18); }
+@media (prefers-reduced-motion: reduce) { .crd-helptip-bubble { transition: none; } }
+
+.crd-search { inline-size: 100%; max-inline-size: 320px; margin-block-end: 10px; }
+
+.crd-footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.crd-footer-links a.crd-btn { text-decoration: none; }
+

@@ -1,0 +1,84 @@
+=== Copyroom ===
+Contributors: contactwpwarden
+Tags: editor, writing, authors, content, distraction-free
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A quiet, document-style editor for the people who write on your site, so they never have to learn wp-admin.
+
+== Description ==
+
+Copyroom gives writers a calm, full-screen editor that works like a word processor. Choose who writes in it, and when they add or edit a post or page WordPress sends them there instead of the standard editor.
+
+* Full-screen editor with a menu bar, outline, word count and a ruler
+* A content table with search, sort, filters by status and category, and one-click status changes and category moves for one post or many (dark and light themes)
+* Preview your draft on your own site at desktop, tablet and phone widths, without publishing
+* Posts, pages and custom post types
+* Saves exact WordPress block markup, so nothing is lost when you open the post in the standard editor
+* Elementor pages open as a list of text fields, so the layout cannot be broken (other page builders open read-only)
+* Assigned writer roles, and an idle time-out that signs a writer out after a quiet period
+* Uses WordPress's own permissions on every request: a writer who cannot publish cannot publish here
+* No account and no tracking. The only outside requests are the two listed under External services below
+
+* Tables that look the same in the editor and on your site, with a width you choose (full, 75, 66, 50, 33 or 25 percent)
+
+Everything in this plugin is free and fully working. Nothing is locked behind a trial.
+
+== Screenshots ==
+
+1. The Copyroom home: your content in a table you can search, sort and filter (dark theme).
+2. The same table in the light theme.
+3. The editor: a quiet page with a menu bar, outline and one toolbar.
+4. Preview: the draft on your own site, with computer, tablet and phone widths.
+5. Copyroom > Settings: choose who writes and how long before an idle sign-out.
+
+== Installation ==
+
+1. Install and activate Copyroom.
+2. Go to Copyroom > Settings and pick the roles that write in Copyroom.
+3. Writers with those roles now open Copyroom when they add or edit a post. Administrators keep the standard editor and get an "Edit in Copyroom" link.
+
+== Frequently Asked Questions ==
+
+= Does it replace the block editor? =
+No. It sits beside it. Posts saved in Copyroom open normally in the block editor.
+
+= Does it send my content anywhere? =
+No. Your writing stays on your site. The plugin only makes two kinds of outside request, both described under External services: it downloads a picture from Google when a writer pastes from Google Docs, and the editor shows YouTube or Vimeo previews when a writer adds an embed.
+
+= Is there a paid version? =
+Yes. Copyroom Pro is a separate plugin, sold on our website (https://copyroom.ink/), for teams and agencies. Nothing in this free plugin is locked or switched off to push an upgrade. The free plugin shows a plain description page under Copyroom > Copyroom Pro, a link in its row on the Plugins screen, and one notice on the Copyroom settings page that you can dismiss. All of it disappears while Copyroom Pro is active.
+
+= Can I use it with my page builder? =
+Elementor pages open in text mode. Divi and other builders open read-only.
+
+== Source code and build ==
+
+The editor screen (assets/copyroom-editor.js and assets/copyroom-editor.css) is built with esbuild from the human-readable source in the source/ folder of this plugin: the exact files that go into the bundle, the build script and a package.json that pins every library version. To rebuild:
+
+1. cd source
+2. npm install
+3. cd plugins/build && COPYROOM_ONLY=free node build.mjs
+
+The rebuilt files are byte for byte the same as the ones in assets/. See source/README.md.
+
+Third-party libraries in the bundle, all under the MIT licence except DOMPurify (MPL-2.0 or Apache-2.0): Tiptap (https://github.com/ueberdosis/tiptap), ProseMirror (https://github.com/ProseMirror), DOMPurify (https://github.com/cure53/DOMPurify), linkifyjs (https://github.com/nfrasser/linkifyjs), fast-equals, orderedmap, rope-sequence, w3c-keyname, and use-sync-external-store. React and React DOM are not bundled: the editor uses the copies WordPress itself provides. The full list with exact versions, licences and source addresses is in source/THIRD-PARTY.txt.
+
+== External services ==
+
+Copyroom does not track anyone, has no account and sends none of your writing to any server. It makes two kinds of outside request, and only when a writer does the action described.
+
+= Google (image download when pasting from Google Docs) =
+When a writer pastes text from Google Docs, the pasted text can point to pictures stored by Google. So that the pictures stay on your site, your server downloads each picture once and adds it to your Media Library. Your server only contacts these Google hosts: *.googleusercontent.com, docs.google.com and drive.google.com. What is sent: a normal request for the picture address that came with the paste (so Google sees your server's IP address). No writing, user name or other site data is sent. When: only at the moment of pasting, never in the background. Google's terms: https://policies.google.com/terms and privacy policy: https://policies.google.com/privacy
+
+= YouTube and Vimeo (embed previews in the editor) =
+When a writer adds or opens a video embed, the editor shows a live preview in a frame loaded from YouTube (www.youtube-nocookie.com, the privacy-enhanced address) or Vimeo (player.vimeo.com). What is sent: the writer's browser asks that service for the video, so the service sees the writer's IP address and browser details, as it would on any page with an embedded video. No other site data is sent by Copyroom. When: only while a writer has an embed in the open document. YouTube terms: https://www.youtube.com/t/terms and Google privacy policy: https://policies.google.com/privacy. Vimeo terms: https://vimeo.com/terms and privacy policy: https://vimeo.com/privacy
+
+== Changelog ==
+
+= 0.1.0 =
+* First release: editor, content table, preview, assigned writer roles, idle time-out and a notice that reminds writers to save. Table width option. French, German and Arabic text for what writers and visitors see.

@@ -1,0 +1,13 @@
+{
+  "name": "copyroom-build",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Builds the Copyroom editor bundle from editor/src.",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}
