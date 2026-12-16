@@ -3,7 +3,7 @@
  * Plugin Name:       Copyroom – Distraction-Free Blog Writing Editor
  * Plugin URI:        https://copyroom.ink/
  * Description:       A quiet, document-style editor for posts, pages and custom post types. Writers write and publish without the WordPress admin screens.
- * Version:           0.1.1
+ * Version:           0.1.2
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            WP Warden
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'COPYROOM_VERSION', '0.1.1' );
+define( 'COPYROOM_VERSION', '0.1.2' );
 define( 'COPYROOM_FILE', __FILE__ );
 define( 'COPYROOM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'COPYROOM_URL', plugin_dir_url( __FILE__ ) );
@@ -30,6 +30,7 @@ require_once COPYROOM_DIR . 'includes/class-copyroom-settings.php';
 require_once COPYROOM_DIR . 'includes/class-copyroom-access.php';
 require_once COPYROOM_DIR . 'includes/class-copyroom-admin.php';
 require_once COPYROOM_DIR . 'includes/class-copyroom-upgrade.php';
+require_once COPYROOM_DIR . 'includes/class-copyroom-feedback.php';
 require_once COPYROOM_DIR . 'includes/class-copyroom-manage.php';
 require_once COPYROOM_DIR . 'includes/class-copyroom-frontend.php';
 require_once COPYROOM_DIR . 'includes/class-copyroom-table-width.php';
@@ -49,6 +50,7 @@ function copyroom_boot() {
 	Copyroom_Settings::init();
 	Copyroom_Admin::init();
 	Copyroom_Upgrade::init();
+	Copyroom_Feedback::init();
 	Copyroom_Manage::init();
 	Copyroom_Frontend::init();
 	Copyroom_Table_Width::init();
@@ -64,4 +66,5 @@ add_action( 'init', function () {
 
 register_activation_hook( __FILE__, function () {
 	Copyroom_Settings::ensure_defaults();
+	Copyroom_Feedback::remember_first_seen();
 } );

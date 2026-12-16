@@ -191,6 +191,7 @@ class Copyroom_Settings {
 				</table>
 				<?php submit_button(); ?>
 			</form>
+			<?php do_action( 'copyroom_settings_after_form' ); ?>
 		</div>
 		<?php
 	}

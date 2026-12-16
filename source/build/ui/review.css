@@ -1,0 +1,23 @@
+/* The review request above the content table. Colours come from the dashboard theme (contentTable.css), so it follows dark and light. */
+.crd .crd-review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-inline-size: 1440px;
+  box-sizing: border-box;
+  margin-block: 20px 0;
+  margin-inline: clamp(20px, 3vw, 44px);
+  padding-block: 14px;
+  padding-inline: 18px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.crd .crd-review-text { flex: 1 1 320px; }
+.crd .crd-review h2 { margin: 0 0 4px; padding: 0; font-size: 15px; line-height: 1.4; color: var(--text); }
+.crd .crd-review p { margin: 0; color: var(--text2); }
+.crd .crd-review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.crd .crd-review a.crd-btn.crd-primary { color: var(--on-accent); }
+.crd .crd-review-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

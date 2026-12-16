@@ -4,7 +4,7 @@ Tags: blog, writing, editor, distraction-free, publishing
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,10 @@ Distraction-free writing for your blog. Compose posts and pages full screen, pas
 
 Copyroom gives bloggers, authors and content teams a calm place to write in WordPress, so they never have to learn wp-admin. Choose who writes in it, and when they add or edit a post or page WordPress sends them there instead of the standard editor.
 
+https://youtu.be/9PRnaJ5Cfgg
+
+= Features =
+
 * A full screen that feels like a word processor, with a menu bar, outline, word count and a ruler
 * Paste from Microsoft Word, Google Docs and other editors, and keep your headings, lists, links, bold and italic. Pictures embedded in the pasted text or stored by Google are copied into your Media Library (other pictures are not)
 * A content table with search, sort, filters by status and category, and one-click status changes and category moves for one post or many (dark and light themes)
@@ -21,13 +25,16 @@ Copyroom gives bloggers, authors and content teams a calm place to write in Word
 * Works with blog posts, pages and custom post types
 * Saves your writing as standard Gutenberg blocks, so nothing is lost when you open the post in the standard editor
 * Elementor pages open as a list of text fields, so the layout cannot be broken (other page builders open read-only)
+* Tables that look the same in the editor and on your site, with a width you choose (full, 75, 66, 50, 33 or 25 percent)
 * Assigned writer roles, and an idle time-out that signs a writer out after a quiet period
 * Uses WordPress's own permissions on every request: a writer who cannot publish cannot publish here
 * No account and no tracking. The only outside requests are the two listed under External services below
 
-* Tables that look the same in the editor and on your site, with a width you choose (full, 75, 66, 50, 33 or 25 percent)
-
 Everything in this plugin is free and fully working. Nothing is locked behind a trial.
+
+= Who it is for =
+
+Bloggers, authors and content teams who want to write without wp-admin getting in the way. Writers need only the Copyroom screen, while administrators keep control of who may use it. Agencies that hand sites to clients can use Copyroom Pro (see the FAQ).
 
 == Screenshots ==
 
@@ -52,13 +59,25 @@ No. It sits beside it. Posts saved in Copyroom open normally in the block editor
 No. Your writing stays on your site. The plugin only makes two kinds of outside request, both described under External services: it downloads a picture from Google when a writer pastes from Google Docs, and the editor shows YouTube or Vimeo previews when a writer adds an embed.
 
 = Is there a paid version? =
-Yes. Copyroom Pro is a separate plugin, sold on our website (https://copyroom.ink/), for teams and agencies. Nothing in this free plugin is locked or switched off to push an upgrade. The free plugin shows a plain description page under Copyroom > Copyroom Pro, a link in its row on the Plugins screen, and one notice on the Copyroom settings page that you can dismiss. All of it disappears while Copyroom Pro is active.
+Yes. Copyroom Pro is a separate plugin, sold on our website (https://copyroom.ink/), for teams and agencies. Nothing in this free plugin is locked or switched off to push an upgrade. The free plugin shows a plain description page under Copyroom > Copyroom Pro, a link in its row on the Plugins screen, and one notice on the Copyroom settings page that you can dismiss. Administrators also see links to rate Copyroom or get help, a small card for sharing it on the settings page, and, later on, a request for a review (see the next question). All of it disappears while Copyroom Pro is active.
+
+= Will it ask me for a review? =
+Only administrators are asked, and not right away. The request appears on the Copyroom home and settings page after you have had Copyroom for two weeks and published at least five posts or pages with it. Choose "Maybe later" to hide it for 30 days, or "No thanks" to hide it for good. The sharing buttons are plain links: nothing is sent anywhere unless you click one.
 
 = Why do other plugins' banners not show on Copyroom's screens? =
 On Copyroom's own screens it hides the tips and promotions that other plugins add, so writers can focus. It keeps WordPress's own notices, notices marked as errors or warnings, and ones that mention security. All of them still show on your other admin screens.
 
 = Can I use it with my page builder? =
 Elementor pages open in text mode. Divi and other builders open read-only.
+
+= How do I get support? =
+Use the support forum: https://wordpress.org/support/plugin/copyroom/. The developer reads the replies there.
+
+= Which languages does it come in? =
+English, French, German and Arabic, including right-to-left layout. Each writer sees Copyroom in the language set in their own WordPress profile. If that language is not one of these four, Copyroom shows English.
+
+= Where is my writing stored? =
+In your own WordPress database, as normal posts and pages. Nothing is stored anywhere else.
 
 == Source code and build ==
 
@@ -84,6 +103,11 @@ When a writer adds or opens a video embed, the editor shows a live preview in a 
 
 == Changelog ==
 
+= 0.1.2 =
+* New: after two weeks and five published posts or pages, administrators are asked whether they would like to review Copyroom. You can put it off or say no for good.
+* New: a card on the settings page to share Copyroom with someone, by link, email, LinkedIn, X or Facebook.
+* New: "Rate Copyroom" and "Get help or send feedback" links on the Plugins screen and the settings page.
+
 = 0.1.1 =
 * More messages now show on Copyroom's own screens: WordPress's own notices, and other plugins' notices that are marked as errors or warnings or that mention security. Tips and promotions from other plugins are still hidden there.
 
@@ -91,6 +115,9 @@ When a writer adds or opens a video embed, the editor shows a live preview in a 
 * First release: editor, content table, preview, assigned writer roles, idle time-out and a notice that reminds writers to save. Table width option. French, German and Arabic text for what writers and visitors see.
 
 == Upgrade Notice ==
+
+= 0.1.2 =
+Adds links to get help, rate or share Copyroom, and a review request for administrators that you can dismiss for good. Your writing is not affected.
 
 = 0.1.1 =
 Copyroom's screens now show WordPress's own notices, and other notices marked as errors or warnings or that mention security.

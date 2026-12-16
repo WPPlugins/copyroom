@@ -88,5 +88,13 @@
   "save": "Profil speichern",
   "saved": "Profil in WordPress gespeichert.",
   "editInWp": "WordPress-Benutzerseite"
+ },
+ "review": {
+  "title": "Möchten Sie Copyroom bewerten?",
+  "text": "Sie haben einige Texte mit Copyroom veröffentlicht. Eine kurze, ehrliche Rezension auf WordPress.org hilft anderen Schreibenden zu entscheiden, ob sie es ausprobieren möchten.",
+  "leave": "Rezension schreiben",
+  "later": "Vielleicht später",
+  "never": "Nein danke",
+  "newTab": "(öffnet in einem neuen Tab)"
  }
 }

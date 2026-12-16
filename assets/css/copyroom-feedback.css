@@ -1,0 +1,22 @@
+/* Copyroom settings page: the review request, the share card and the help links under the form. */
+.copyroom-card {
+	max-width: 640px;
+	margin-block: 16px 0;
+}
+
+.copyroom-card .copyroom-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-block-end: 0;
+}
+
+.copyroom-share-status {
+	min-height: 1.5em;
+	margin-block: 6px 0;
+}
+
+.copyroom-help-links {
+	margin-block-start: 16px;
+}

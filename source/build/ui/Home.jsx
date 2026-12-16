@@ -4,6 +4,7 @@ import { useI18n } from '../shims/i18n';
 import ContentTable from '../../editor/src/ContentTable';
 import Settings from './Settings.jsx';
 import Profile from './Profile.jsx';
+import ReviewCard from './ReviewCard.jsx';
 import { pref, setPref } from './api.js';
 import './ui.css';
 import '../../editor/src/contentTable.css';
@@ -59,7 +60,9 @@ export default function Home(props) {
       </aside>
       <main className="crd-main">
         {view === 'profile' ? <div className="crd-page"><header className="crd-head"><h1>{t('editor.copyroom.profile.pageTitleFree')}</h1></header><p className="crd-muted crd-intro">{t('editor.copyroom.profile.pageIntroFree')}</p><Profile /></div>
-          : view === 'settings' && c.canAdmin ? <Settings /> : <ContentTable {...props} />}
+          : view === 'settings' && c.canAdmin ? <Settings />
+          : <><ReviewCard /><ContentTable {...props} /></>
+        }
       </main>
     </div>
   );

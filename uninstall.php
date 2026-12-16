@@ -15,6 +15,9 @@ function copyroom_uninstall_site() {
 	global $wpdb;
 
 	delete_option( 'copyroom_settings' );
+	delete_option( 'copyroom_first_seen' );
+	// The mark on posts that were published from Copyroom.
+	delete_post_meta_by_key( '_copyroom_published' );
 	// The copies of a post's previous content kept as a safety net when Copyroom saved it.
 	delete_post_meta_by_key( '_copyroom_prev_content' );
 	delete_post_meta_by_key( '_copyroom_prev_elementor_data' );
@@ -38,3 +41,5 @@ if ( is_multisite() ) {
 delete_metadata( 'user', 0, 'copyroom_last_active', '', true );
 // Whether each person dismissed the Copyroom Pro notice.
 delete_metadata( 'user', 0, 'copyroom_upsell_dismissed', '', true );
+// What each person answered to the review request.
+delete_metadata( 'user', 0, 'copyroom_review_choice', '', true );

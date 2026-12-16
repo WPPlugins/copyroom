@@ -88,5 +88,13 @@
   "save": "Enregistrer le profil",
   "saved": "Profil enregistré dans WordPress.",
   "editInWp": "Page utilisateur WordPress"
+ },
+ "review": {
+  "title": "Souhaitez-vous donner votre avis sur Copyroom ?",
+  "text": "Vous avez publié quelques textes avec Copyroom. Un avis court et honnête sur WordPress.org aide d’autres auteurs à décider s’ils veulent l’essayer.",
+  "leave": "Laisser un avis",
+  "later": "Peut-être plus tard",
+  "never": "Non merci",
+  "newTab": "(s’ouvre dans un nouvel onglet)"
  }
 }

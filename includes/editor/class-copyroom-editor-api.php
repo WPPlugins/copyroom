@@ -506,6 +506,7 @@ class Copyroom_Editor_API {
             }
         }
         clean_post_cache( $p->ID );
+        do_action( 'copyroom_editor_post_saved', (int) $p->ID );
         return rest_ensure_response( self::post_payload( get_post( $p->ID ) ) );
     }
 
@@ -529,14 +530,18 @@ class Copyroom_Editor_API {
         if ( is_wp_error( $p ) ) {
             return $p;
         }
-        $date = $request->get_param( 'date_gmt' );
-        return self::elementor_response( Copyroom_Elementor_Text::save( $p, array(
+        $date   = $request->get_param( 'date_gmt' );
+        $result = Copyroom_Elementor_Text::save( $p, array(
             'version'  => $request->get_param( 'version' ),
             'changes'  => $request->get_param( 'changes' ),
             'title'    => $request->get_param( 'title' ),
             'status'   => $request->get_param( 'status' ),
             'date_gmt' => null !== $date ? $date : $request->get_param( 'date' ),
-        ) ) );
+        ) );
+        if ( ! is_wp_error( $result ) ) {
+            do_action( 'copyroom_editor_post_saved', (int) $p->ID );
+        }
+        return self::elementor_response( $result );
     }
 
     /** Errors also carry their details (current_version, field) at the top level for the editor. */

@@ -88,5 +88,13 @@
   "save": "Save profile",
   "saved": "Profile saved to WordPress.",
   "editInWp": "WordPress user page"
+ },
+ "review": {
+  "title": "Would you review Copyroom?",
+  "text": "You have published a few pieces with Copyroom. A short, honest review on WordPress.org helps other writers decide whether to try it.",
+  "leave": "Leave a review",
+  "later": "Maybe later",
+  "never": "No thanks",
+  "newTab": "(opens in a new tab)"
  }
 }

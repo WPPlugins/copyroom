@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Copyroom – Distraction-Free Blog Writing Editor 0.1.1\n"
+"Project-Id-Version: Copyroom – Distraction-Free Blog Writing Editor 0.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/copyroom\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T12:18:23+00:00\n"
+"POT-Creation-Date: 2026-12-10T22:46:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: copyroom\n"
@@ -89,6 +89,80 @@ msgstr ""
 
 #: includes/class-copyroom-admin.php:430
 msgid "Copyroom needs JavaScript."
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:132
+#: includes/class-copyroom-feedback.php:165
+#: includes/class-copyroom-upgrade.php:128
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:138
+#: includes/class-copyroom-feedback.php:176
+msgid "Rate Copyroom"
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:139
+#: includes/class-copyroom-feedback.php:178
+msgid "Get help or send feedback"
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:162
+msgid "Would you review Copyroom?"
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:163
+msgid "You have published a few pieces with Copyroom. A short, honest review on WordPress.org helps other writers decide whether to try it."
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:165
+msgid "Leave a review"
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:166
+msgid "Maybe later"
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:167
+msgid "No thanks"
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:187
+msgid "A writing editor for WordPress you might like"
+msgstr ""
+
+#. translators: %s: the address of Copyroom on WordPress.org
+#: includes/class-copyroom-feedback.php:189
+#, php-format
+msgid "I thought you might like Copyroom, a quiet writing editor for WordPress: %s"
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:198
+msgid "Tell someone about Copyroom"
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:199
+msgid "Know someone who writes on WordPress? Send them the link."
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:201
+msgid "Link to Copyroom"
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:205
+msgid "Link copied."
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:205
+msgid "The link is selected. Copy it with your keyboard."
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:205
+msgid "Copy link"
+msgstr ""
+
+#: includes/class-copyroom-feedback.php:206
+msgid "Email a friend"
 msgstr ""
 
 #: includes/class-copyroom-manage.php:118
@@ -258,18 +332,14 @@ msgstr ""
 msgid "See plans and prices"
 msgstr ""
 
-#: includes/class-copyroom-upgrade.php:128
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: includes/editor/class-copyroom-editor-api.php:867
+#: includes/editor/class-copyroom-editor-api.php:872
 msgid "This preview link does not open this page."
 msgstr ""
 
-#: includes/editor/class-copyroom-editor-api.php:869
+#: includes/editor/class-copyroom-editor-api.php:874
 msgid "Preview expired. Go back to the editor and click Refresh to see the latest preview."
 msgstr ""
 
-#: includes/editor/class-copyroom-editor-api.php:881
+#: includes/editor/class-copyroom-editor-api.php:886
 msgid "Preview"
 msgstr ""
