@@ -10,6 +10,7 @@ import { useEditorState } from "@tiptap/react";
 import { useI18n } from "../lib/i18n";
 import styles from "./ContentEditor.module.css";
 import TableOptions from "./TableOptions";
+import AltInput from "./AltInput";
 import { CoverPosition } from "./pro/ProDesign";
 import { buttonsAt, setButtonsJustify } from "./docsCommands";
 import { textToRich, richToText } from "./editorUtils";
@@ -262,8 +263,8 @@ function BlockSection({ editor, block, palette, canUpload, onUploadCoverImage, u
           {a.url && <img src={a.url} alt="" className={styles.coverThumb} />}
           <label className={styles.field}>
             <span>{t("editor.image.alt")}</span>
-            <input key={a.alt || ""} className={styles.input} defaultValue={a.alt || ""} placeholder={t("editor.image.altPlaceholder")}
-              onBlur={e => { if (e.target.value !== (a.alt || "")) update({ ...a, alt: e.target.value }); }} />
+            <AltInput className={styles.input} value={a.alt} placeholder={t("editor.image.altPlaceholder")}
+              onValue={v => update({ ...a, alt: v })} />
           </label>
           <label className={styles.field}>
             <span>{t("editor.image.caption")}</span>

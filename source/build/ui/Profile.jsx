@@ -67,14 +67,17 @@ function ProfileForm() {
   const [f, setF] = useState(() => Object.fromEntries(PFIELDS.map((k) => [k, p0[k] || ''])));
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [curPw, setCurPw] = useState('');
+  const emailChanged = String(f.email || '').trim().toLowerCase() !== String(p.email || '').trim().toLowerCase();
   const set = (k, v) => setF((x) => ({ ...x, [k]: v }));
-  const save = async (syncSignature) => {
+  const save = async (alsoSync) => {
     setBusy(true); setMsg(null);
     try {
-      const r = await profileFetch('POST', { ...f, sync_signature: !!syncSignature });
+      const r = await profileFetch('POST', emailChanged ? { ...f, current_password: curPw } : f);
       setP(r); if (typeof window !== 'undefined' && window.CopyroomEditor) window.CopyroomEditor.profile = r;
       setF(Object.fromEntries(PFIELDS.map((k) => [k, r[k] || ''])));
-      setMsg({ kind: 'ok', text: t(syncSignature ? 'editor.copyroom.profile.syncedToSig' : 'editor.copyroom.profile.saved') });
+      setCurPw('');
+      setMsg({ kind: 'ok', text: t('editor.copyroom.profile.saved') });
     } catch (err) { setMsg({ kind: 'error', text: err.message }); }
     setBusy(false);
   };
@@ -107,6 +110,13 @@ function ProfileForm() {
         {input('cr-pf-email', 'email', t('editor.copyroom.profile.email'), 'email', 'ltr')}
         {input('cr-pf-web', 'website', t('editor.copyroom.profile.website'), 'url', 'ltr')}
       </div>
+      {emailChanged ? (
+        <div className="crd-field" data-testid="profile-email-password">
+          <label htmlFor="cr-pf-curpw" className="crd-label">{t('editor.copyroom.profile.pwCurrent')}</label>
+          <input id="cr-pf-curpw" className="crd-input" type="password" autoComplete="current-password" value={curPw} onChange={(e) => setCurPw(e.target.value)} />
+          <p className="crd-help">{t('editor.copyroom.profile.emailPasswordHelp')}</p>
+        </div>
+      ) : null}
       <div className="crd-field"><label htmlFor="cr-pf-bio" className="crd-label">{t('editor.copyroom.profile.bio')}</label>
         <textarea id="cr-pf-bio" className="crd-input" rows="3" value={f.bio} onChange={(e) => set('bio', e.target.value)} />
         <p className="crd-help">{t('editor.copyroom.profile.bioHelp')}</p></div>
@@ -123,8 +133,6 @@ function ProfileForm() {
 export default function Profile() {
   const { t } = useI18n();
   const c = cfg();
-  const mfa = c.mfa;
-  const manageHref = mfa && mfa.manageUrl ? `${mfa.manageUrl}${mfa.manageUrl.includes('?') ? '&' : '?'}return_to=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}` : '';
   return (
     <>
       <div className="crd-row-2 crd-row-stretch">
@@ -136,9 +144,6 @@ export default function Profile() {
         <h2>{t('editor.copyroom.profile.securityTitle')}</h2>
         <p className="crd-help">{t('editor.copyroom.profile.passwordHelp')}</p>
         <PasswordForm />
-        <h3>{t('editor.copyroom.profile.mfaTitle')}</h3>
-        <p className="crd-help">{mfa ? (mfa.enrolled ? t('editor.copyroom.profile.mfaEnrolled') : t('editor.copyroom.profile.mfaNotEnrolled')) : t('editor.copyroom.profile.mfaOff')}</p>
-        {manageHref && <a className="crd-btn" href={manageHref}>{t('editor.copyroom.profile.mfaManage')}</a>}
       </section>
       </div>
     </>

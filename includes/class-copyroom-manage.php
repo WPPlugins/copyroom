@@ -55,9 +55,14 @@ class Copyroom_Manage {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( __CLASS__, 'update_profile' ),
-				'permission_callback' => array( __CLASS__, 'may_change_password' ),
+				'permission_callback' => array( __CLASS__, 'may_change_own_password' ),
 			),
 		) );
+	}
+
+	/** The user's picture address, or '' when the site has switched pictures off (Settings > Discussion > Avatars): no Gravatar address is handed out then. */
+	public static function avatar_url( $user_id ) {
+		return get_option( 'show_avatars' ) ? (string) get_avatar_url( (int) $user_id, array( 'size' => 192 ) ) : '';
 	}
 
 	/** The current user's WordPress profile, also used as the editor boot payload. */
@@ -73,7 +78,7 @@ class Copyroom_Manage {
 			'email'        => $u->user_email,
 			'website'      => $u->user_url,
 			'bio'          => (string) get_user_meta( $u->ID, 'description', true ),
-			'avatar'       => (string) get_avatar_url( $u->ID, array( 'size' => 192 ) ),
+			'avatar'       => self::avatar_url( $u->ID ),
 			'role'         => implode( ', ', array_map( function ( $r ) {
 				$names = wp_roles()->get_names();
 				return isset( $names[ $r ] ) ? translate_user_role( $names[ $r ] ) : $r;
@@ -117,9 +122,25 @@ class Copyroom_Manage {
 			if ( ! is_email( $email ) ) {
 				return new WP_Error( 'copyroom_profile_email', __( 'Enter a valid email address.', 'copyroom' ), array( 'status' => 400 ) );
 			}
-			$other = email_exists( $email );
-			if ( $other && (int) $other !== (int) $user->ID ) {
-				return new WP_Error( 'copyroom_profile_email_taken', __( 'That email address is already in use.', 'copyroom' ), array( 'status' => 400 ) );
+			if ( 0 !== strcasecmp( $email, (string) $user->user_email ) ) {
+				// A changed email address is what a password reset goes to, so it needs the current password, like the password form does.
+				// This check comes first, so nobody can find out whether an address is registered without knowing the password.
+				if ( self::password_limited( $user->ID ) ) {
+					return new WP_Error( 'copyroom_password_limited', __( 'Too many wrong passwords. Wait a few minutes and try again.', 'copyroom' ), array( 'status' => 429 ) );
+				}
+				$current = isset( $params['current_password'] ) ? (string) $params['current_password'] : '';
+				if ( '' === $current ) {
+					return new WP_Error( 'copyroom_profile_password_needed', __( 'Enter your current password to change your email address.', 'copyroom' ), array( 'status' => 400 ) );
+				}
+				if ( ! wp_check_password( $current, $user->user_pass, $user->ID ) ) {
+					self::count_password_failure( $user->ID );
+					return new WP_Error( 'copyroom_password_wrong', __( 'The current password is not correct.', 'copyroom' ), array( 'status' => 403 ) );
+				}
+				delete_transient( self::password_fail_key( $user->ID ) );
+				$other = email_exists( $email );
+				if ( $other && (int) $other !== (int) $user->ID ) {
+					return new WP_Error( 'copyroom_profile_email_taken', __( 'That email address is already in use.', 'copyroom' ), array( 'status' => 400 ) );
+				}
 			}
 			$args['user_email'] = $email;
 		}
@@ -131,13 +152,6 @@ class Copyroom_Manage {
 		update_user_meta( $user->ID, 'description', $bio );
 		clean_user_cache( $user->ID );
 		wp_set_current_user( $user->ID );
-		/**
-		 * Fires after the writer saved their WordPress profile from Copyroom.
-		 *
-		 * @param int  $user_id        The user.
-		 * @param bool $sync_signature True when the writer asked to copy the profile into their writer signature.
-		 */
-		do_action( 'copyroom_profile_updated', $user->ID, ! empty( $params['sync_signature'] ) );
 		return rest_ensure_response( self::profile_data() );
 	}
 

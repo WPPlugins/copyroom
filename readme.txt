@@ -1,24 +1,25 @@
-=== Copyroom – Distraction-Free Blog Writing Editor ===
+=== Copyroom – Distraction-Free Writing Editor for Blogs ===
 Contributors: contactwpwarden
-Tags: blog, writing, editor, distraction-free, publishing
+Tags: blog, writing, editor, distraction-free, word-processor
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Distraction-free writing for your blog. Compose posts and pages full screen, paste from Word or Google Docs, and publish clean blocks.
+Distraction-free writing editor for WordPress blogs. Write full screen like a word processor, paste from Word or Google Docs and publish clean blocks.
 
 == Description ==
 
-Copyroom gives bloggers, authors and content teams a calm place to write in WordPress, so they never have to learn wp-admin. Choose who writes in it, and when they add or edit a post or page WordPress sends them there instead of the standard editor.
+Copyroom is a distraction-free writing editor for WordPress blogs. It gives bloggers, authors, writers and content teams a calm, full screen place to write, like a word processor inside WordPress, so they never have to learn wp-admin. Choose who writes in it, and when they add or edit a post or page WordPress sends them there instead of the standard editor.
 
-https://youtu.be/9PRnaJ5Cfgg
+https://youtu.be/RTto9IEP3O4
 
 = Features =
 
 * A full screen that feels like a word processor, with a menu bar, outline, word count and a ruler
+* A focus mode for writers: it dims everything except the paragraph you are writing and keeps your line in the middle of the screen
 * Paste from Microsoft Word, Google Docs and other editors, and keep your headings, lists, links, bold and italic. Pictures embedded in the pasted text or stored by Google are copied into your Media Library (other pictures are not)
 * A content table with search, sort, filters by status and category, and one-click status changes and category moves for one post or many (dark and light themes)
 * Preview your draft on your own site at desktop, tablet and phone widths, without publishing
@@ -34,7 +35,7 @@ Everything in this plugin is free and fully working. Nothing is locked behind a 
 
 = Who it is for =
 
-Bloggers, authors and content teams who want to write without wp-admin getting in the way. Writers need only the Copyroom screen, while administrators keep control of who may use it. Agencies that hand sites to clients can use Copyroom Pro (see the FAQ).
+Bloggers, authors, writers and content teams who want to write without wp-admin getting in the way. Writers need only the Copyroom screen, while administrators keep control of who may use it. Agencies that hand sites to clients can use Copyroom Pro (see the FAQ).
 
 == Screenshots ==
 
@@ -43,6 +44,9 @@ Bloggers, authors and content teams who want to write without wp-admin getting i
 3. The editor: a quiet page with a menu bar, outline and one toolbar.
 4. Preview: the draft on your own site, with computer, tablet and phone widths.
 5. Copyroom > Settings: choose who writes and how long before an idle sign-out.
+6. Columns and a table in the Copyroom editor.
+7. The same post in the standard WordPress block editor: it opens as normal blocks.
+8. The editor in Arabic, laid out right to left.
 
 == Installation ==
 
@@ -66,6 +70,15 @@ Only administrators are asked, and not right away. The request appears on the Co
 
 = Why do other plugins' banners not show on Copyroom's screens? =
 On Copyroom's own screens it hides the tips and promotions that other plugins add, so writers can focus. It keeps WordPress's own notices, notices marked as errors or warnings, and ones that mention security. All of them still show on your other admin screens.
+
+= Is it a word processor for WordPress? =
+It works like one. You get a full screen page with a menu bar, a toolbar, an outline, a word count and a ruler, much like Google Docs or Word. What you write is saved as normal WordPress blocks.
+
+= Can I paste from Word or Google Docs? =
+Yes. Paste from Microsoft Word, Google Docs or another editor and Copyroom keeps your headings, lists, links, bold and italic. Pictures in the pasted text from Google are copied into your Media Library.
+
+= How do I turn on focus mode? =
+Open the Copyroom editor and choose Zen focus mode in the View menu (Ctrl+Alt+F, or Cmd+Alt+F on a Mac). It dims the other paragraphs and keeps the line you are writing in the middle of the screen. To hide the menus as well, press Ctrl+Shift+F (Cmd+Shift+F on a Mac).
 
 = Can I use it with my page builder? =
 Elementor pages open in text mode. Divi and other builders open read-only.
@@ -103,6 +116,14 @@ When a writer adds or opens a video embed, the editor shows a live preview in a 
 
 == Changelog ==
 
+= 0.1.3 =
+* Changed: clearer plugin description and tags.
+* Changed: to change the email address on your Copyroom profile page you now also enter your current password. This protects your account if someone else is at your screen.
+* Fixed: your profile no longer shows or uses a profile picture address when pictures are switched off under Settings > Discussion.
+* Fixed: the alt text box of an image now saves as you type, so the checklist before publishing is right straight away.
+* Changed: the intro line of the checklist before publishing is shorter and makes no promises about search results.
+* Updated: the bundled DOMPurify library, which cleans pasted and previewed content, to version 3.5.1.
+
 = 0.1.2 =
 * New: after two weeks and five published posts or pages, administrators are asked whether they would like to review Copyroom. You can put it off or say no for good.
 * New: a card on the settings page to share Copyroom with someone, by link, email, LinkedIn, X or Facebook.
@@ -115,6 +136,9 @@ When a writer adds or opens a video embed, the editor shows a live preview in a 
 * First release: editor, content table, preview, assigned writer roles, idle time-out and a notice that reminds writers to save. Table width option. French, German and Arabic text for what writers and visitors see.
 
 == Upgrade Notice ==
+
+= 0.1.3 =
+Changing your email address on the profile page now asks for your current password. Small fixes to the alt text box and the profile picture. Your writing is not affected.
 
 = 0.1.2 =
 Adds links to get help, rate or share Copyroom, and a review request for administrators that you can dismiss for good. Your writing is not affected.

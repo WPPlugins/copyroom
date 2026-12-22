@@ -61,11 +61,6 @@
   "passwordTitle": "Mot de passe",
   "passwordHelp": "Modifiez votre mot de passe sur votre page de profil WordPress.",
   "passwordLink": "Modifier le mot de passe",
-  "mfaTitle": "Vérification en deux étapes",
-  "mfaEnrolled": "La vérification en deux étapes est activée pour votre compte.",
-  "mfaNotEnrolled": "La vérification en deux étapes n'est pas configurée pour votre compte.",
-  "mfaOff": "La vérification en deux étapes n'est pas activée sur ce site.",
-  "mfaManage": "Gérer la vérification en deux étapes",
   "pageTitleFree": "Mon profil",
   "pageIntroFree": "Les détails de votre compte et la sécurité de connexion.",
   "securityTitle": "Mot de passe et vérification en deux étapes",
@@ -87,7 +82,8 @@
   "avatarGravatar": "Vous pouvez modifier votre photo de profil sur Gravatar.",
   "save": "Enregistrer le profil",
   "saved": "Profil enregistré dans WordPress.",
-  "editInWp": "Page utilisateur WordPress"
+  "editInWp": "Page utilisateur WordPress",
+  "emailPasswordHelp": "Pour changer votre adresse e-mail, saisissez aussi votre mot de passe actuel."
  },
  "review": {
   "title": "Souhaitez-vous donner votre avis sur Copyroom ?",

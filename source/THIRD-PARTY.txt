@@ -23,7 +23,7 @@ Third-party libraries in assets/copyroom-editor.js (name, version, licence, sour
 @tiptap/pm 3.32.0 (MIT) https://github.com/ueberdosis/tiptap
 @tiptap/react 3.32.0 (MIT) https://github.com/ueberdosis/tiptap
 @tiptap/starter-kit 3.32.0 (MIT) https://github.com/ueberdosis/tiptap
-dompurify 3.4.17 ((MPL-2.0 OR Apache-2.0)) git://github.com/cure53/DOMPurify
+dompurify 3.5.1 ((MPL-2.0 OR Apache-2.0)) git://github.com/cure53/DOMPurify
 fast-equals 5.4.0 (MIT) https://github.com/planttheidea/fast-equals
 linkifyjs 4.3.3 (MIT) https://github.com/nfrasser/linkifyjs
 orderedmap 2.1.1 (MIT) https://github.com/marijnh/orderedmap

@@ -1,6 +1,6 @@
 // Copyroom settings inside the dashboard. Reads and writes the same options as Settings > Copyroom in wp-admin, through the same
 // sanitising, so a change made here shows there and the other way round.
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../shims/i18n';
 import { manage } from './api.js';
 
@@ -43,13 +43,14 @@ function AdminSettings() {
   const [state, setState] = useState({ busy: false, msg: null });
   const hashTab = () => 'general';
   const [tab, setTab] = useState(hashTab);
+  const hashScrolled = useRef(false); // jump to the #cr-... card once, not again each time the data refreshes (Test connection, Save)
 
   const hydrate = (d) => {
     setData(d); setForm(d.settings);
   };
   useEffect(() => { manage('GET', '/settings').then(hydrate).catch((e) => setError(e.message)); }, []);
   // a link such as ...&view=settings#cr-login opens the page at that card
-  useEffect(() => { if (data && window.location.hash && tab === hashTab()) { const el = document.getElementById(window.location.hash.slice(1)); if (el) { el.scrollIntoView({ block: 'start' }); const f = el.querySelector('select,input'); if (f) f.focus({ preventScroll: true }); } } }, [data, tab]);
+  useEffect(() => { if (data && !hashScrolled.current && window.location.hash && tab === hashTab()) { hashScrolled.current = true; const el = document.getElementById(window.location.hash.slice(1)); if (el) { el.scrollIntoView({ block: 'start' }); const f = el.querySelector('select,input'); if (f) f.focus({ preventScroll: true }); } } }, [data, tab]);
 
   const dirty = useMemo(() => !!data && !same(form, data.settings), [data, form]);
 

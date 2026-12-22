@@ -9,6 +9,7 @@ import { NodeViewWrapper, NodeViewContent, ReactNodeViewRenderer } from "@tiptap
 import DOMPurify from "dompurify";
 import { useI18n } from "../lib/i18n";
 import Icon from "./Icons";
+import AltInput from "./AltInput";
 import { textToRich, richToText, embedPreviewUrl, embedFromUrl } from "./editorUtils";
 import { useBridge } from "./ai/WritingAssistContext";
 import { imageContext } from "./ai/selection";
@@ -169,8 +170,8 @@ function ImageView({ node, updateAttributes, deleteNode, selected, editor, getPo
         <div className={styles.imageControls} contentEditable={false}>
           <label>
             {t("editor.image.alt")}
-            {/* Keyed by the value so an alt text written elsewhere (writing help) shows here. */}
-            <input key={a.alt || ""} defaultValue={a.alt || ""} placeholder={t("editor.image.altPlaceholder")} onBlur={e => { if (e.target.value !== (a.alt || "")) set({ alt: e.target.value }); }} onKeyDown={fieldKeyDown(editor, getPos)} />
+            {/* Follows the stored value, so an alt text written elsewhere (writing help) shows here; every keystroke is saved. */}
+            <AltInput value={a.alt} placeholder={t("editor.image.altPlaceholder")} onValue={v => set({ alt: v })} onKeyDown={fieldKeyDown(editor, getPos)} />
           </label>
           <AltSuggestButton editor={editor} getPos={getPos} />
           <label>

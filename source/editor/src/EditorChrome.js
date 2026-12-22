@@ -29,8 +29,10 @@ export function EditorHeader({ rtl, title, onTitle, onTitleEnter, placeholder, r
           onChange={e => onTitle(e.target.value.replace(/\n/g, " "))}
           onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); onTitleEnter(); } }} />
         <div className={styles.statusRow} aria-live="polite">
-          <span className={styles.statusPill} data-status={status}>{t(`editor.status.${status}`)}</span>
-          {review && <span className={styles.statusPill} data-status="pending" role="status">{t("editor.workflow.pill")}</span>}
+          {/* A post waiting for review (status "pending") shows one pill: the review one, not also the plain "Pending review". */}
+          {review
+            ? <span className={styles.statusPill} data-status="pending" role="status">{t("editor.workflow.pill")}</span>
+            : <span className={styles.statusPill} data-status={status}>{t(`editor.status.${status}`)}</span>}
           <span className={styles.saveText}>{saveText}</span>
         </div>
       </div>
